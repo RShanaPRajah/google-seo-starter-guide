@@ -1,6 +1,5 @@
 # Google Search Technical Requirements
 
-## Introduction
 
 Google has three minimum technical requirements that a web page must meet to be eligible for indexing in Google Search. These requirements help Google access a page, receive its content successfully, and process that content.
 
