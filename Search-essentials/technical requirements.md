@@ -1,55 +1,77 @@
-# Google Search technical requirements
+# Google Search Technical Requirements
 
+## Introduction
 
-It costs nothing to get your page in search results, no matter what anyone tries to tell you.
-As long as your page meets the minimum technical requirements, it's eligible to be
-indexed by Google Search:
+Google has three minimum technical requirements that a web page must meet to be eligible for indexing in Google Search. These requirements help Google access a page, receive its content successfully, and process that content.
 
-1. Googlebot isn't blocked.
-2. The page works, meaning that Google receives an HTTP `200 (success)` status code.
-3. The page has indexable content.
+Meeting these requirements does not guarantee that Google will index or display the page in search results.
 
-Just because a page meets these requirements doesn't mean that a page will be indexed; indexing isn't guaranteed.
+## Google Search's Three Technical Requirements
 
-## Googlebot isn't blocked (it can find and access the page)
+### Googlebot Can Access the Page
 
+Googlebot is Google's web crawler, which discovers and accesses publicly available web pages.
 
-Google only indexes pages on the web that are accessible to the public and which don't
-block our crawler, [Googlebot](https://developers.google.com/search/docs/crawling-indexing/googlebot.md.txt),
-from crawling them. If a page is made private, such as requiring a log-in to view it,
-Googlebot will not crawl it. Similarly, if one of the
-[several mechanisms](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share.md.txt) are
-used to block Google from indexing, the page will not be indexed.
+For Google to crawl a page, the page must be accessible and must not be blocked by crawling restrictions. Pages that require users to log in or that prevent Googlebot from accessing them generally cannot be crawled normally.
 
-### Check if Googlebot can find and access your page
+**What to check:**
+- Review `robots.txt` to identify rules that block important pages.
+- Ensure important pages are publicly accessible when they are intended for Search.
+- Use Google Search Console's Page Indexing and Crawl Stats reports to investigate access issues.
+- Use the URL Inspection tool to check individual pages.
 
+### The Page Returns a Successful HTTP Status
 
-Pages that are blocked by [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro.md.txt)
-are unlikely to show in Google Search results. To see a list of pages that are inaccessible to
-Google (but that you would like to see in Search results), use both the
-[Page Indexing report](https://support.google.com/webmasters/answer/7440203)
-and [Crawl Stats report](https://support.google.com/webmasters/answer/9679690)
-in Search Console. Each report may contain different information about your URLs, so it's a good idea to look at both reports.
+Google expects an eligible page to return an HTTP `200 (success)` status code. This indicates that the server successfully responded to the request.
 
+Pages returning client or server error responses are generally not indexed as normal web pages.
 
-To test a specific page, use the [URL Inspection tool](https://support.google.com/webmasters/answer/9012289).
+**What to check:**
+- Confirm that important URLs return HTTP `200`.
+- Investigate broken pages and server errors.
+- Use the URL Inspection tool to examine a page's status and accessibility.
 
-## The page works (it's not an error page)
+### The Page Contains Indexable Content
 
+After accessing a working page, Google evaluates whether its content can be processed for indexing.
 
-Google only indexes pages that are served with an
-[HTTP `200 (success)` status code](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes.md.txt#2xx-success).
-Client and server error pages aren't indexed. You can check the HTTP status code for a given
-page with the [URL Inspection tool](https://support.google.com/webmasters/answer/9012289).
+The content must use a file format that Google Search supports and must comply with Google's spam policies.
 
-## The page has indexable content
+**What to check:**
+- Make sure important pages contain meaningful, accessible content.
+- Check that the content uses a file format supported by Google Search.
+- Review the content against Google's spam policies.
+- Investigate indexing problems using Google Search Console.
 
+## Important Difference: Crawling and Indexing
 
-Once Googlebot can find and access a working page, Google checks the page for indexable
-content. Indexable content means:
+Crawling means Googlebot accesses a page to discover its content. Indexing means Google processes and may store that content in its search index.
 
-- The textual content is in a [file type that Google Search supports](https://developers.google.com/search/docs/crawling-indexing/indexable-file-types.md.txt).
-- The content doesn't violate our [spam policies](https://developers.google.com/search/docs/essentials/spam-policies.md.txt).
+Blocking a page with `robots.txt` prevents crawling but does not necessarily prevent its URL from appearing in search results.
 
-> [!NOTE]
-> While blocking Googlebot with a robots.txt file will prevent crawling, a page's URL might still appear in search results. To instruct Google not to index a page, use [`noindex`](https://developers.google.com/search/docs/crawling-indexing/block-indexing.md.txt) and allow Google to crawl the URL.
+If a page should not be indexed, Google's `noindex` directive may be appropriate. Google must be allowed to crawl the page to see that directive.
+
+## Technical SEO Checklist
+
+- [ ] Check whether Googlebot can access important pages.
+- [ ] Review `robots.txt` rules.
+- [ ] Confirm that important pages return HTTP `200`.
+- [ ] Check that pages contain indexable content.
+- [ ] Review the Page Indexing report in Search Console.
+- [ ] Review the Crawl Stats report when investigating crawling issues.
+- [ ] Inspect important URLs using the URL Inspection tool.
+- [ ] Check whether any unwanted `noindex` directives are present.
+
+## Key Takeaway
+
+Technical eligibility is the first step toward appearing in Google Search. Website owners should ensure that Google can access important pages, that those pages respond successfully, and that their content can be processed. However, meeting these conditions does not guarantee indexing or ranking.
+
+## Official References
+
+- [Google Search Technical Requirements](https://developers.google.com/search/docs/essentials/technical)
+- [Googlebot Documentation](https://developers.google.com/search/docs/crawling-indexing/googlebot)
+- [Robots.txt Introduction](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- [Google Search Console — Page Indexing Report](https://support.google.com/webmasters/answer/7440203)
+- [Google Search Console — Crawl Stats Report](https://support.google.com/webmasters/answer/9679690)
+- [URL Inspection Tool](https://support.google.com/webmasters/answer/9012289)
+- [Google Search Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
