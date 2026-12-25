@@ -42,7 +42,7 @@ https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 - [ ] Add descriptive alt text to meaningful images.
 - [ ] Use helpful internal link text.
 - [ ] Check mobile usability and page experience.
-- [ ] Review relevant structured data (if applicable).
+- [ ] Review relevant structured data, if applicable.
 
 ### 5. Monitoring and Reporting
 - [ ] Verify the website in Google Search Console.
